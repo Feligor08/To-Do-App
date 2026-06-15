@@ -1,19 +1,21 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 
-// 1. Die Zündung: Hier startet die App
+// Hier importieren wir deinen neu erstellten Mobile-Screen!
+import 'presentation/mobile/mobile_home_screen.dart'; 
+import 'presentation/desktop/desktop_home_screen.dart';
+
 void main() {
   runApp(const MyApp());
 }
 
-// 2. Das Haupt-App-Widget
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'To-Do-App', // <-- Hier wurde der Name angepasst
+      title: 'To-Do-App',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
@@ -23,32 +25,25 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// 3. Die Geräte-Weiche
 class DeviceResponsiveWrapper extends StatelessWidget {
   const DeviceResponsiveWrapper({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Prüfen, ob wir auf dem Lenovo Laptop (Windows) sind
+    // 1. Windows Desktop (Lenovo Laptop)
     if (Platform.isWindows) {
-      return const Scaffold(
-        body: Center(child: Text('Desktop Layout (Lenovo Flex 5)', style: TextStyle(fontSize: 24))),
-      );
+      return const DesktopHomeScreen(); // Lädt das neue Desktop-Layout
     }
 
-    // Wenn Android/iOS, prüfen wir die Breite für Tablet oder Smartphone
+    // 2. Android / iPadOS
     return LayoutBuilder(
       builder: (context, constraints) {
         if (constraints.maxWidth > 600) {
-          // Breiter Bildschirm = iPad
-          return const Scaffold(
-            body: Center(child: Text('Tablet Layout (iPad)', style: TextStyle(fontSize: 24, color: Colors.blue))),
-          );
+          // Tablet Layout (iPad) nutzt ebenfalls das komfortable Spaltenlayout
+          return const DesktopHomeScreen(); 
         } else {
-          // Schmaler Bildschirm = Smartphone (S26 Ultra)
-          return const Scaffold(
-            body: Center(child: Text('Mobile Layout (Galaxy S26 Ultra)', style: TextStyle(fontSize: 24, color: Colors.green))),
-          );
+          // Smartphone Layout (Galaxy S26 Ultra)
+          return const MobileHomeScreen(); 
         }
       },
     );
